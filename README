@@ -1,0 +1,16 @@
+Sample Example of redis pipeline. Pipeline is essentially clubbing the operations 
+and sending them in a single request to redis and then parse the response back!
+
+This example connects to the local redis, which you can run using the docker
+```
+docker run -d --name redis-poc -p 6379:6379 redis:latest
+```
+
+Sample response for the 1k keys. To show the difference
+
+```
+Time taken without pipeline: 3.7850 seconds
+Time taken with pipeline: 0.0760 seconds
+Sample values fetched: ['value1', 'value1']
+Total keys deleted: 20000
+```
